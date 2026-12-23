@@ -152,5 +152,18 @@
     reelsBlock.innerHTML=`<div class="reels-head"><div><div class="eyebrow">Video samples</div><h3>Selected Instagram Reels</h3></div><span class="section-id">9 LINKS</span></div><div class="reels-grid">${reels.map((id,i)=>`<a class="reel-card" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noreferrer"><span class="reel-no">INSTAGRAM / REEL ${String(i+1).padStart(2,'0')}</span><span class="reel-name">Video sample ${String(i+1).padStart(2,'0')}</span><span class="reel-open">Watch on Instagram ↗</span></a>`).join('')}</div><div class="reels-note">Reels open on Instagram.</div>`;
     document.querySelector('#media .wrap').append(reelsBlock);
   </script>
+  <style>
+    .amma-reel{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:center;margin-top:20px;padding:24px}
+    .amma-reel video{display:block;width:100%;aspect-ratio:9/16;background:#0b1119}
+    .amma-reel h3{margin:10px 0 12px}
+    .amma-reel p{max-width:56ch;margin:0 0 14px}
+    @media(max-width:700px){.amma-reel{grid-template-columns:1fr}.amma-reel video{max-width:300px;margin:0 auto}}
+  </style>
+  <script>
+    const ammaReel=document.createElement('article');
+    ammaReel.className='panel amma-reel';
+    ammaReel.innerHTML='<video controls playsinline preload="none" poster="images/amma-on-call-reel.jpg" src="images/amma-on-call-reel.mp4" aria-label="Amma On-Call reel, 48 seconds, with English subtitles"></video><div><div class="eyebrow">Project reel / 48 seconds</div><h3>My build failed, so my mom called me</h3><p>The Amma On-Call idea as a short animated reel: the build breaks, Amma calls, and you press 1 or 2. The call in the video is simulated.</p><p>AI voice: elevenlabs.io. Animation made with help from Claude Code. Unofficial, not made or endorsed by Vobiz.</p><a class="demo-link" href="https://amma-on-call.vercel.app/" target="_blank" rel="noopener">Try the demo ↗</a></div>';
+    document.querySelector('#projects .wrap').append(ammaReel);
+  </script>
 </body>
 </html>
